@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مؤسسة بلاد العز - المقاولات العامة</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f6f2;
+            color: #1e2a3a;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            display: inline-block;
+            background-color: #b8860b;
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #9a7209;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(184, 134, 11, 0.3);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            border: 2px solid #b8860b;
+            color: #b8860b;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: #b8860b;
+            color: #fff;
+        }
+
+        /* ===== HEADER / NAV ===== */
+        header {
+            background-color: #1e2a3a;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #f5e7c8;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #b8860b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b8860b;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #1e2a3a 0%, #2c3e50 100%);
+            color: #fff;
+            padding: 80px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -10%;
+            width: 120%;
+            height: 120px;
+            background: #f8f6f2;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            color: #b8860b;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 32px;
+            opacity: 0.9;
+        }
+
+        .hero .sub-locations {
+            font-size: 18px;
+            color: #c9b99a;
+            margin-bottom: 24px;
+        }
+
+        .hero .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            padding: 60px 0 40px;
+            background: #f8f6f2;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 40px;
+            color: #b8860b;
+        }
+
+        .stat-item p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: #1e2a3a;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: #b8860b;
+            display: block;
+            margin: 8px auto 0;
+            border-radius: 4px;
+        }
+
+        .section-title p {
+            color: #666;
+            margin-top: 8px;
+            font-size: 18px;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            padding: 60px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: #1e2a3a;
+        }
+
+        .about-text p {
+            color: #444;
+            margin-bottom: 16px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .about-features li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e2a3a;
+        }
+
+        .about-features li i {
+            color: #b8860b;
+        }
+
+        .about-image {
+            background: #e0d6c0;
+            height: 300px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #5a4d3a;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23b8860b" width="80px" height="80px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 60px;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            padding: 60px 0;
+            background: #fff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #f8f6f2;
+            padding: 30px 24px;
+            border-radius: 16px;
+            text-align: center;
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            border-bottom-color: #b8860b;
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: #b8860b;
+            margin-bottom: 16px;
+        }
+
+        .service-card h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        .service-card .btn-outline {
+            margin-top: 16px;
+            padding: 6px 20px;
+            font-size: 14px;
+        }
+
+        /* ===== WHY US ===== */
+        .why-us {
+            padding: 60px 0;
+            background: #f0ece4;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .why-item i {
+            font-size: 38px;
+            color: #b8860b;
+            margin-bottom: 12px;
+        }
+
+        .why-item h4 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .why-item p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects {
+            padding: 60px 0;
+            background: #fff;
+        }
+
+        .projects-placeholder {
+            background: #f0ece4;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 16px;
+            color: #5a4d3a;
+        }
+
+        .projects-placeholder i {
+            font-size: 48px;
+            color: #b8860b;
+            margin-bottom: 12px;
+        }
+
+        /* ===== AREAS ===== */
+        .areas {
+            padding: 60px 0;
+            background: #f8f6f2;
+        }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .area-card {
+            background: #fff;
+            padding: 30px 16px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .area-card h4 {
+            font-size: 22px;
+            color: #b8860b;
+        }
+
+        .area-card p {
+            color: #555;
+            margin-top: 4px;
+        }
+
+        /* ===== CONTACT / FORM ===== */
+        .contact {
+            padding: 60px 0;
+            background: #1e2a3a;
+            color: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .contact-info .detail {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info .detail i {
+            color: #b8860b;
+            width: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #2c3e50;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #aab;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form .btn-primary {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #111a24;
+            color: #aaa;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #b8860b;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 16px 0;
+                gap: 12px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container">
+            <div class="logo">بلاد <span>العز</span></div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#why">لماذا نحن</a></li>
+                <li><a href="#projects">أعمالنا</a></li>
+                <li><a href="#areas">مناطق الخدمة</a></li>
+                <li><a href="#contact">تواصل</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="sub-locations">العلا · الوجه · تيماء</div>
+            <h1>نبني صرحاً يليق <br /><span>بأرض بلاد العز</span></h1>
+            <p>مؤسسة سعودية متخصصة في المقاولات العامة — بناء، تشطيب، ترميم، سباكة وكهرباء. خبرة موثوقة وجودة لا تساوم.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn-primary">احصل على عرضك</a>
+                <a href="#services" class="btn-outline" style="border-color:#fff; color:#fff;">اكتشف المزيد</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>12+</h3>
+                    <p>سنة خبرة</p>
+                </div>
+                <div class="stat-item">
+                    <h3>150+</h3>
+                    <p>مشروع منجز</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>رضا العملاء</p>
+                </div>
+                <div class="stat-item">
+                    <h3>3</h3>
+                    <p>مناطق خدمة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>نُتقن البناء كما يُتقن الحرفي صنعته</h3>
+                    <p>مؤسسة بلاد العز للمقاولات العامة هي شركة سعودية تأسست لتقديم خدمات متكاملة في البناء والتشييد، التشطيبات الداخلية والخارجية، أعمال السباكة والكهرباء، وترميم المنازل والمباني.</p>
+                    <p>نعمل بشغف الحرفي وعقل المهندس، نلتزم بأعلى معايير الجودة، ونحرص على تسليم كل مشروع في موعده وضمن الميزانية المتفق عليها.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle"></i> استشارة مجانية</li>
+                        <li><i class="fas fa-check-circle"></i> فريق متخصص ومرخّص</li>
+                        <li><i class="fas fa-check-circle"></i> مواد بناء معتمدة</li>
+                        <li><i class="fas fa-check-circle"></i> متابعة مرحلية يومية</li>
+                        <li><i class="fas fa-check-circle"></i> خدمة ما بعد التسليم</li>
+                    </ul>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتنا</h2>
+                <p>نُقدّم كل ما يحتاجه مشروعك تحت سقف واحد</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-building"></i>
+                    <h4>البناء والتشييد</h4>
+                    <p>تنفيذ المباني السكنية والتجارية من الأساس حتى التسليم بأعلى معايير الجودة والمتانة.</p>
+                    <a href="#" class="btn-outline">اعرف المزيد</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-paint-roller"></i>
+                    <h4>التشطيبات الداخلية والخارجية</h4>
+                    <p>تشطيبات راقية تشمل الدهانات، الجبس، السيراميك، الرخام، والأرضيات الفاخرة.</p>
+                    <a href="#" class="btn-outline">اعرف المزيد</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-bolt"></i>
+                    <h4>الكهرباء</h4>
+                    <p>تمديدات وتركيب أنظمة كهربائية آمنة وفق المعايير السعودية مع لوحات حديثة.</p>
+                    <a href="#" class="btn-outline">اعرف المزيد</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-water"></i>
+                    <h4>السباكة</h4>
+                    <p>تمديد شبكات المياه والصرف بمواد أصلية وضمان شامل ضد التسريبات.</p>
+                    <a href="#" class="btn-outline">اعرف المزيد</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-hammer"></i>
+                    <h4>الترميم والصيانة</h4>
+                    <p>ترميم المنازل القديمة وصيانة المباني مع الحفاظ على الطابع الأصيل للمكان.</p>
+                    <a href="#" class="btn-outline">اعرف المزيد</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-file-signature"></i>
+                    <h4>عقود مقاولات</h4>
+                    <p>عقود واضحة ومفصلة، التزام بالوقت والميزانية مع متابعة دقيقة لكل مرحلة.</p>
+                    <a href="#" class="btn-outline">اعرف المزيد</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="why-us" id="why">
+        <div class="container">
+            <div class="section-title">
+                <h2>الفرق الذي ستلمسه فعلاً</h2>
+                <p>نحن لا نبني جدراناً فحسب — نبني علاقة طويلة الأمد مع كل عميل.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-item">
+                    <i class="fas fa-medal"></i>
+                    <h4>خبرة موثوقة</h4>
+                    <p>سنوات من الالتزام والإنجاز في منطقة المدينة المنورة وضواحيها.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-eye"></i>
+                    <h4>شفافية كاملة</h4>
+                    <p>عقود واضحة، أسعار صريحة، ولا مفاجآت في الفاتورة النهائية.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>التزام بالمواعيد</h4>
+                    <p>خطة تنفيذ مفصلة وتسليم في الموعد المحدد دون تأخير.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>ضمان شامل</h4>
+                    <p>ضمان على جميع الأعمال وخدمة ما بعد التسليم لراحة بالك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>مشاريع تحكي قصة إتقان</h2>
+                <p>لمحة من المشاريع التي أنجزناها بفخر — كل مشروع شاهد على التزامنا بالجودة.</p>
+            </div>
+            <div class="projects-placeholder">
+                <i class="fas fa-images"></i>
+                <h3 style="margin-top:8px;">معرض المشاريع قادم قريباً</h3>
+                <p>نُحضّر لكم لمحة بصرية من أبرز أعمالنا في العلا والوجه وتيماء. ترقّبوا التحديث القادم.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AREAS ===== -->
+    <section class="areas" id="areas">
+        <div class="container">
+            <div class="section-title">
+                <h2>مناطق الخدمة</h2>
+                <p>نخدمكم في شمال غرب المملكة</p>
+            </div>
+            <div class="areas-grid">
+                <div class="area-card">
+                    <h4>العلا</h4>
+                    <p>المقر الرئيسي</p>
+                    <p style="color:#b8860b; font-size:14px;">خدمة كاملة متاحة</p>
+                </div>
+                <div class="area-card">
+                    <h4>الوجه</h4>
+                    <p>فرع ساحلي</p>
+                    <p style="color:#b8860b; font-size:14px;">خدمة كاملة متاحة</p>
+                </div>
+                <div class="area-card">
+                    <h4>تيماء</h4>
+                    <p>تغطية كاملة</p>
+                    <p style="color:#b8860b; font-size:14px;">خدمة كاملة متاحة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>خطوة واحدة تفصلك عن مشروع أحلامك</h3>
+                    <p>أرسل لنا تفاصيل مشروعك، وسنعاود التواصل خلال ساعات بعرض سعر مفصّل وواضح — بدون أي التزام.</p>
+                    <div class="detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>العلا — المملكة العربية السعودية</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-clock"></i>
+                        <span>السبت - الخميس: 8 ص - 9 م | الجمعة: حسب الطلب</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-phone"></i>
+                        <span>+966 50 000 0000</span>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@biladalizz.com</span>
+                    </div>
+                    <p style="font-size:14px; opacity:0.6; margin-top:16px;">معلوماتك محفوظة ولا تُستخدم لغير التواصل بشأن طلبك.</p>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="الاسم الكامل" required />
+                    <input type="tel" placeholder="رقم الجوال" required />
+                    <input type="email" placeholder="البريد الإلكتروني" />
+                    <select required>
+                        <option value="">نوع الخدمة المطلوبة</option>
+                        <option>بناء وتشييد</option>
+                        <option>تشطيبات</option>
+                        <option>كهرباء</option>
+                        <option>سباكة</option>
+                        <option>ترميم وصيانة</option>
+                        <option>عقود مقاولات</option>
+                    </select>
+                    <textarea placeholder="تفاصيل المشروع أو الميزانية التقريبية ..."></textarea>
+                    <button type="submit" class="btn-primary">أرسل الطلب <i class="fas fa-arrow-left" style="margin-right:8px;"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>© 2026 <span>مؤسسة بلاد العز</span> للمقاولات العامة — جميع الحقوق محفوظة</p>
+            <p style="margin-top:6px; font-size:13px; opacity:0.6;">Made with Emergent</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu on link click (for mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Contact form submission alert
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('✅ تم استلام طلبك! سنتواصل معك خلال ساعات. شكراً لثقتك بمؤسسة بلاد العز.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
